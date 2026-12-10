@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purrfit: puzzle de gatinhos</title>
+<meta name="description" content="Purrfit é um puzzle de blocos aconchegante em que cada peça é um gatinho. Jogue grátis no navegador ou no Android.">
+<meta property="og:title" content="Purrfit: cozy cat block puzzle">
+<meta property="og:description" content="Every piece is a squishy cat. Play free in your browser or on Android.">
+<meta property="og:image" content="cover.jpg">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#FEE1CB; --card:#FFF4EA; --brown:#6B3E26; --accent:#E8604C; --muted:#9A6B52; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--brown); font:16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:28px 18px 40px; text-align:center; }
+  .icon { width:96px; height:96px; border-radius:24px; box-shadow:0 4px 14px rgba(107,62,38,.18); }
+  h1 { font-size:40px; margin:12px 0 2px; letter-spacing:.5px; }
+  .tag { margin:0 0 22px; color:var(--muted); font-size:17px; }
+  .lang { position:absolute; top:14px; right:16px; background:none; border:1.5px solid var(--brown); color:var(--brown); border-radius:999px; padding:4px 12px; font:600 13px inherit; cursor:pointer; }
+  .btn { display:flex; align-items:center; gap:14px; text-align:left; text-decoration:none; color:var(--brown); background:var(--card);
+         border-radius:18px; padding:14px 18px; margin:0 0 12px; box-shadow:0 2px 0 rgba(107,62,38,.15); transition:transform .1s; }
+  .btn:active { transform:translateY(2px); box-shadow:none; }
+  .btn.main { background:var(--accent); color:#fff; }
+  .btn .e { font-size:30px; width:36px; text-align:center; flex:none; }
+  .btn b { display:block; font-size:18px; }
+  .btn small { display:block; opacity:.85; font-size:14px; }
+  .steps { background:var(--card); border-radius:18px; padding:14px 18px; margin:0 0 12px; text-align:left; }
+  .steps b { font-size:18px; }
+  .steps ol { margin:8px 0 0; padding-left:22px; }
+  .steps li { margin:6px 0; }
+  .steps a { color:var(--accent); font-weight:600; }
+  .soon { opacity:.6; }
+  .shots { display:flex; gap:10px; justify-content:center; margin:26px 0 8px; }
+  .shots img { width:31%; border-radius:12px; box-shadow:0 2px 8px rgba(107,62,38,.15); }
+  p.about { text-align:left; margin:18px 4px; }
+  footer { margin-top:26px; font-size:13px; color:var(--muted); }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<button class="lang" id="lang" type="button">EN</button>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <h1>Purrfit</h1>
+  <p class="tag" data-pt="Puzzle de blocos onde cada peça é um gatinho 🐱" data-en="The cozy block puzzle where every piece is a cat 🐱"></p>
+
+  <a class="btn main" href="https://pocketsquarestudio.itch.io/purrfit">
+    <span class="e">▶️</span>
+    <span><b data-pt="Jogar agora no navegador" data-en="Play now in your browser"></b>
+    <small data-pt="Grátis, sem instalar · itch.io" data-en="Free, no install · itch.io"></small></span>
+  </a>
+
+  <div class="steps">
+    <b data-pt="🤖 Android (teste antecipado)" data-en="🤖 Android (early access test)"></b>
+    <ol>
+      <li><span data-pt="Entre no grupo de testadores:" data-en="Join the testers group:"></span>
+        <a href="https://groups.google.com/g/purrfit-testers">purrfit-testers</a></li>
+      <li><span data-pt="Aceite o convite e baixe na Play Store:" data-en="Accept the invite and get it on Google Play:"></span>
+        <a href="https://play.google.com/apps/testing/com.pocketsquare.purrfit" data-pt="virar testador" data-en="become a tester"></a></li>
+    </ol>
+  </div>
+
+  <a class="btn" href="https://www.tiktok.com/@playpurrfit">
+    <span class="e">🎵</span>
+    <span><b>TikTok @playpurrfit</b>
+    <small data-pt="Vídeos novos toda semana" data-en="New videos every week"></small></span>
+  </a>
+
+  <div class="shots">
+    <img src="1-menu.jpg" alt="Purrfit menu">
+    <img src="2-arrastar.jpg" alt="Dragging a cat block">
+    <img src="3-combo.jpg" alt="Clearing lines">
+  </div>
+
+  <p class="about" data-pt="Arraste os gatinhos para o tabuleiro 8x8, complete linhas ou colunas para limpar e ouça os gatos ronronarem. Níveis feitos à mão, modo Infinito, peixes para adotar gatos novos. Sem cronômetro, sem pressa." data-en="Drag the cat blocks onto the 8x8 board, fill a row or column to clear it and hear the cats purr. Hand-made levels, Endless mode and fish to adopt new cats. No timers, no rush."></p>
+
+  <footer>
+    Pocket Square Studio ·
+    <a href="https://lssdsa-stack.github.io/purrfit-privacy/" data-pt="Privacidade" data-en="Privacy"></a>
+  </footer>
+</main>
+<script>
+  (function () {
+    var lang = (navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
+    function apply() {
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+      document.querySelectorAll("[data-pt]").forEach(function (el) { el.textContent = el.getAttribute("data-" + lang); });
+      document.getElementById("lang").textContent = lang === "pt" ? "EN" : "PT";
+      document.title = lang === "pt" ? "Purrfit: puzzle de gatinhos" : "Purrfit: cozy cat block puzzle";
+    }
+    document.getElementById("lang").onclick = function () { lang = lang === "pt" ? "en" : "pt"; apply(); };
+    apply();
+  })();
+</script>
+</body>
+</html>
